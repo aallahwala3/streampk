@@ -38,7 +38,7 @@ Notes only, no opinions yet. Items marked **[CONFIRM]** are where the ChatGPT su
 1. **Google Maps listing.** If the business isn't on Google Maps, put it on.
 2. **Google Business Profile / SEO management:**
    - Reply to all reviews
-   - Feedback/review card or sign placed **outside the shop** (ChatGPT wrote "inside". Abdullah said "बाहर" = outside)
+   - A small **Google review QR code** stand that the business keeps in the shop, so customers can scan it and leave a Google review
    - Upload new photos every month
    - Make posts for festivals, holidays and special occasions, and give them to the business so they post them
 3. **Website.** Build it and keep it running.

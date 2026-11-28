@@ -15,7 +15,7 @@ Notes only, no opinions yet. Items marked **[CONFIRM]** are where the ChatGPT su
 - Keep records separate for each (customers, money, progress).
 - **Karigar Knives is an existing business that Abdullah already runs.** (Confirmed.)
 - **Sundays are dedicated to Karigar Knives.**
-- **[CONFIRM]** Sunday is also the day for making the 20 videos. Are those videos for Karigar Knives, or is Sunday split between Karigar work and PostRang videos?
+- **The 20 Sunday videos are for Karigar Knives.** (Confirmed.)
 
 ## 1. Paused
 
@@ -25,9 +25,9 @@ Notes only, no opinions yet. Items marked **[CONFIRM]** are where the ChatGPT su
 
 | Day | Activity |
 |---|---|
-| Sunday (starting tomorrow, 29 Nov) | Make **20 videos** = one week of content |
-| Mon–Sat | Post the 20 videos through the week |
-| Mon–Sat | Go out in person to sell the package |
+| Sunday (starting tomorrow, 29 Nov) | **Karigar Knives day.** Make **20 Karigar videos** = one week of content |
+| Mon–Sat | Post the 20 Karigar videos through the week |
+| Mon–Sat | Go out in person to sell the PostRang package |
 
 ## 3. PostRang package (sales)
 
@@ -54,10 +54,10 @@ Notes only, no opinions yet. Items marked **[CONFIRM]** are where the ChatGPT su
 
 **Immediate target:** first 3 paying customers.
 
-## 4. Content: one-month video experiment
+## 4. Content: one-month video experiment (Karigar Knives)
 
 - Runs for **1 month**.
-- **[CONFIRM]** Which business are the videos for: PostRang, Karigar Knives, or a personal brand? "My niche" wasn't named.
+- **The videos are for Karigar Knives** (knife niche). ChatGPT filed this under PostRang, which was wrong.
 - Platforms: Instagram and TikTok.
 
 **Method:**
@@ -88,18 +88,18 @@ AI then:
 
 Goal: know what footage I have and don't have, reuse clips easily, plan future recordings.
 
-Folder structure (from ChatGPT):
+Folder structure (adapted from ChatGPT, with Videos moved under Karigar):
 
 ```
 Business Records/
 ├── Plan 1 - Karigar Knives/
+│   └── Videos/
+│       ├── References/
+│       ├── Originals/
+│       ├── AI Notes/
+│       ├── Extracted Clips/
+│       └── Published/
 └── Plan 2 - PostRang/
-    └── Videos/
-        ├── References/
-        ├── Originals/
-        ├── AI Notes/
-        ├── Extracted Clips/
-        └── Published/
 ```
 
 IDs: Video `V-001`, Clip `C-001`, Lead `L-001`, Client `CL-001`.
@@ -131,5 +131,4 @@ Per lead (from ChatGPT): business name, category, contact name and role, phone/W
 
 ## 8. Open questions
 
-1. Which business/niche are the videos for? (Linked to the Sunday question in section 0.)
-2. Domain charges: separate for all customers, or only from #4?
+1. Domain charges: separate for all customers, or only from #4?

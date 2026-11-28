@@ -131,3 +131,33 @@ Per lead (from ChatGPT): business name, category, contact name and role, phone/W
 ## 8. Open questions
 
 None. Notes complete as of 28 Nov 2026.
+
+## 9. Added from Abdullah's Claude chat (28 Nov 2026)
+
+Source: answer pasted by Abdullah from his Claude chat, which has his history. Not verified here. Prices and area picks are estimates.
+
+**Existing base (best first targets for PostRang clients #1–5):**
+- 3 existing poster customers.
+- 2 warm leads: an engine-oil workshop and a leather shoe maker.
+
+**City:** Karachi.
+
+**Draft walking plan (estimate, not a business count):**
+
+| Day | Area | Likely businesses |
+|---|---|---|
+| Mon | Tariq Road + PECHS Block 2/6 | Salons, boutiques, clinics, eateries |
+| Tue | Bahadurabad + Shaheed-e-Millat Rd | Dentists, clinics, restaurants |
+| Wed | Khalid Bin Waleed Rd / Allama Iqbal Rd | Salons, cafés, skin clinics |
+| Thu | Gulshan Block 13 / University Rd / Rashid Minhas Rd | Tuition centres, gyms, clinics |
+| Fri–Sat | DHA: Bukhari, Ittehad, Badar Commercial | Dentists, salons, cafés |
+
+**Target categories, ranked:** 1) dentists and skin/aesthetic clinics, 2) bridal and beauty salons (wedding season Dec–Feb), 3) restaurants and cafés. Gyms in January. Skip property dealers for now.
+
+**Market prices found:** agency local SEO/GBP PKR 25k–50k/month; freelancers PKR 15k–80k/month; basic website PKR 35k–60k one-time; cheapest sellers advertise sites from about PKR 5k.
+
+**Karigar facts given:** blades from Wazirabad makers, walnut handles, leather/canvas knife rolls, sold via Instagram and WhatsApp, low inventory. Unknown: monthly revenue, orders per month, who packs and ships.
+
+**Suggestion from that chat:** cut Karigar videos from 20 to 10 a week and reply to DMs in one fixed evening slot. Not decided.
+
+**Open:** a time commitment (an offer of 8am–2pm hours) that would overlap with Mon–Sat walking time. Needs a decision before routes are planned.

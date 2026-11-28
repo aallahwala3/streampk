@@ -13,7 +13,9 @@ Notes only, no opinions yet. Items marked **[CONFIRM]** are where the ChatGPT su
 | Plan 2 | PostRang |
 
 - Keep records separate for each (customers, money, progress).
-- **[CONFIRM]** ChatGPT described Karigar Knives as an "existing handmade knife business". Abdullah only said "Plan 1 is Karigar Knives". Nothing else was said about it in this session.
+- **Karigar Knives is an existing business that Abdullah already runs.** (Confirmed.)
+- **Sundays are dedicated to Karigar Knives.**
+- **[CONFIRM]** Sunday is also the day for making the 20 videos. Are those videos for Karigar Knives, or is Sunday split between Karigar work and PostRang videos?
 
 ## 1. Paused
 
@@ -31,8 +33,7 @@ Notes only, no opinions yet. Items marked **[CONFIRM]** are where the ChatGPT su
 
 **Who:** offices, shops, service providers, suppliers. In-person visits.
 
-**Price:** PKR 30,000 for the package.
-- **[CONFIRM]** Is the PKR 30,000 **per month**, or one-time? Abdullah didn't say. ChatGPT assumed monthly.
+**Price:** **PKR 30,000 per month** for the package. (Confirmed monthly.)
 
 **Three services (as Abdullah said them):**
 1. **Google Maps listing.** If the business isn't on Google Maps, put it on.
@@ -120,17 +121,15 @@ Track:
 
 Per lead (from ChatGPT): business name, category, contact name and role, phone/WhatsApp, address, links, date first contacted, needs, price quoted, stage, last contact, next follow-up, next action, outcome/objections.
 
-- ChatGPT says it made a 10-sheet Excel file: `Business_Content_and_Progress_Tracker.xlsx`. **That file is on ChatGPT's side, not here.**
+- **An Excel tracker is a requirement: Abdullah needs one.** He didn't ask ChatGPT to make it. ChatGPT's 10-sheet file (`Business_Content_and_Progress_Tracker.xlsx`) is on ChatGPT's side, not here. **Status: still to be built.**
 
 ## 7. ChatGPT's suggestions (not confirmed by Abdullah)
 
 - Use the Excel tracker for 30 days before building anything fancier.
 - 30-minute weekly review every Sunday.
-- Revenue math (gross revenue only, before costs and churn): 10 clients = PKR 300k/month, 50 = PKR 1.5M/month, 100 = PKR 3M/month. Only holds if the 30k is monthly.
+- Revenue math (gross revenue only, before costs and churn): 10 clients = PKR 300k/month, 50 = PKR 1.5M/month, 100 = PKR 3M/month.
 
 ## 8. Open questions
 
-1. Is the PKR 30k monthly or one-time?
-2. Which business/niche are the videos for?
-3. Domain charges: separate for all customers, or only from #4?
-4. Anything to note about Karigar Knives right now?
+1. Which business/niche are the videos for? (Linked to the Sunday question in section 0.)
+2. Domain charges: separate for all customers, or only from #4?

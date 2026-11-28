@@ -14,6 +14,7 @@ Notes only, no opinions yet. Items marked **[CONFIRM]** are where the ChatGPT su
 
 - Keep records separate for each (customers, money, progress).
 - **Karigar Knives is an existing business that Abdullah already runs.** (Confirmed.)
+- Website: **karigarknives.com**
 - **Sundays are dedicated to Karigar Knives.**
 - **The 20 Sunday videos are for Karigar Knives.** (Confirmed.)
 

@@ -48,10 +48,8 @@ Notes only, no opinions yet. Items marked **[CONFIRM]** are where the ChatGPT su
 - **[CONFIRM]** ChatGPT made "Social Media and Promotional Content" a separate Service 3 and Google Maps + GBP into one. Abdullah's actual 3 were: Maps listing, GBP management, website. Festive posts sit inside GBP management.
 
 **Pricing rules:**
-- Customers 1–3: PKR 30,000, **no setup fee**.
-- Customer 4 onward: PKR 30,000 **+ PKR 10,000 setup fee** (one-time).
-- Domain charges billed separately.
-  - **[CONFIRM]** Are domain charges separate for everyone, or only from customer 4 on? ("first three के बाद" could cover both.)
+- **Customers 1–3 are trial customers:** PKR 30,000/month, with the **setup fee and domain charges both waived**.
+- **Customer 4 onward:** PKR 30,000/month **+ PKR 10,000 one-time setup fee + domain charges billed separately**.
 
 **Immediate target:** first 3 paying customers.
 
@@ -132,4 +130,4 @@ Per lead (from ChatGPT): business name, category, contact name and role, phone/W
 
 ## 8. Open questions
 
-1. Domain charges: separate for all customers, or only from #4?
+None. Notes complete as of 28 Nov 2026.

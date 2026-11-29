@@ -136,9 +136,7 @@ None. Notes complete as of 28 Nov 2026.
 
 Source: answer pasted by Abdullah from his Claude chat, which has his history. Not verified here. Prices and area picks are estimates.
 
-**Existing base (best first targets for PostRang clients #1–5):**
-- 3 existing poster customers.
-- 2 warm leads: an engine-oil workshop and a leather shoe maker.
+**Existing base: CORRECTED by Abdullah on 29 Nov.** He has **no current customers**. The Claude chat's claims about "3 existing poster customers" and 2 warm leads (engine-oil workshop, leather shoe maker) were wrong. His real starting point is the 13 personal contacts in `notes/leads.md`.
 
 **City:** Karachi.
 

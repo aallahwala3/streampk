@@ -7,8 +7,10 @@ Started 30 Nov 2026. Test client for the first PostRang website. Contact: Zain.
 - Door says: "Deals in all kinds of automobiles".
 - Google category: Car dealer.
 - Address (Google): V3J2+PC7, New M.A. Jinnah Rd, Fatima Jinnah Colony, Jamshed Quarters, Karachi 74200.
-- Phone on Google: 0322 2416460. Door sign (landlines): 021-34919695 and 021-34129695.
-- **Need to confirm:** which number is WhatsApp, opening time and days, what they sell (new, used, imports, financing).
+- Phone and WhatsApp: **0322 2416460** (confirmed by Abdullah, 30 Nov).
+- The landlines on the door sign (021-34919695, 021-34129695) are **inactive**. They are not shown on the site.
+- They sell **both new and used cars** (confirmed by Abdullah, 30 Nov).
+- **Still to confirm:** opening time and days.
 
 ## Google baseline (30 Nov 2026)
 - 4.3 stars from 46 reviews.

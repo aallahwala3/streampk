@@ -154,6 +154,10 @@ Source: answer pasted by Abdullah from his Claude chat, which has his history. N
 
 **Market prices found:** agency local SEO/GBP PKR 25k–50k/month; freelancers PKR 15k–80k/month; basic website PKR 35k–60k one-time; cheapest sellers advertise sites from about PKR 5k.
 
+**Karigar is online only. It has no physical shop (confirmed by Abdullah, 29 Nov).** Sales are through Instagram, WhatsApp and karigarknives.com.
+
+**Abdullah has no dedicated business phone number yet (29 Nov).** Needed for WhatsApp Business and for Google listings.
+
 **Karigar facts given:** blades from Wazirabad makers, walnut handles, leather/canvas knife rolls, sold via Instagram and WhatsApp, low inventory. Unknown: monthly revenue, orders per month, who packs and ships.
 
 **Suggestion from that chat:** cut Karigar videos from 20 to 10 a week and reply to DMs in one fixed evening slot. Not decided.

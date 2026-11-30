@@ -9,7 +9,7 @@ Status for all: **not contacted yet**.
 | L-002 | Total Eyewear | Ibrahim Barry | Optical shop | High | People search "optician near me" |
 | L-003 | H&H (sports items shop) | Hassan Noor | Sports shop | Medium–High | Wants **website + reviews**; already interested |
 | L-004 | NY Traders | Khalid bhai | Trading | Low–Med | Likely B2B, few walk-ins |
-| L-005 | Car Lines | Zain | Car dealer/showroom? | High | One car sale is worth a lot |
+| L-005 | Car Lines | Zain | Car dealer/showroom? | High | **TEST CLIENT (30 Nov).** First site build; used to make the template. Stage: Trial |
 | L-006 | Auto Genie | Hamza Abbas | Auto service | High | "Near me" searches |
 | L-007 | Muneer Paint | Hassam Bilal | Paint shop | Medium | |
 | L-008 | Aafreen Catering | ? | Catering | Medium | Photos and reviews help |

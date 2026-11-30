@@ -1,0 +1,129 @@
+<title>Car Lines</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: navy hero in the brand colours from the shop door, then trust strip, photo mosaic, reviews, visit. Single light look on purpose (a client's brand site). */
+:root{
+  --navy:#1b2a5e; --navy-deep:#121c42; --red:#d8372c; --ink:#16203a; --muted:#5a6580;
+  --paper:#ffffff; --wash:#f3f5f9; --line:#dfe4ee; --flag:#fff4cf; --flag-ink:#6a4a00;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-head:'Space Grotesk','Inter',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.g{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.in{max-width:980px;margin:0 auto}
+.draft{background:var(--flag);color:var(--flag-ink);font-size:13px;padding-block:9px}
+.draft b{font-weight:600}
+.hero{background:linear-gradient(155deg,var(--navy) 0%,var(--navy-deep) 100%);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 44px);padding-bottom:56px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;border:44px solid rgba(216,55,44,.9);opacity:.9}
+.hero .in{position:relative;z-index:1}
+.badge{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:99px}
+.hero h1{font-family:var(--font-head);font-size:clamp(44px,12vw,84px);line-height:.98;letter-spacing:-.02em;margin:16px 0 10px;text-wrap:balance}
+.hero p{font-size:18px;max-width:30ch;margin:0 0 26px;color:#dbe1f2}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:600;font-size:15px;padding:13px 20px;border-radius:10px;text-decoration:none;border:2px solid transparent}
+.btn.red{background:var(--red);color:#fff}
+.btn.line{border-color:#fff;color:#fff}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.ghost{border-color:var(--navy);color:var(--navy)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.strip{background:var(--wash);border-bottom:1px solid var(--line)}
+.strip .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0}
+.strip div.i{padding:16px 6px;display:grid;gap:2px}
+.strip b{font-family:var(--font-head);font-size:22px;color:var(--navy)}
+.strip span{color:var(--muted);font-size:13px}
+section{padding-block:46px}
+h2{font-family:var(--font-head);font-size:28px;line-height:1.12;margin:0 0 8px;color:var(--navy);text-wrap:balance}
+.lede{color:var(--muted);max-width:56ch;margin:0 0 22px}
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.mosaic figure{margin:0;overflow:hidden;border-radius:12px;background:var(--wash);position:relative}
+.mosaic img{display:block;width:100%;height:100%;object-fit:cover}
+.mosaic figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(10,16,40,.78));color:#fff;font-size:13px;padding:22px 12px 9px}
+.m1{grid-column:span 4;aspect-ratio:4/3}.m2{grid-column:span 2;grid-row:span 2}.m3{grid-column:span 4;aspect-ratio:4/3}
+.m2 img{aspect-ratio:3/4}
+@media (max-width:620px){.m1,.m2,.m3{grid-column:1/-1;grid-row:auto}.m2{aspect-ratio:3/4}}
+.rev{background:var(--navy);color:#fff}
+.rev h2{color:#fff}
+.rev .score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.rev .big{font-family:var(--font-head);font-size:64px;font-weight:700;line-height:1}
+.stars{color:#ffb400;font-size:26px;letter-spacing:2px}
+.rev small{color:#c3cbe6}
+.visit .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start}
+.card h3{font-family:var(--font-head);font-size:17px;margin:0;color:var(--navy)}
+.card p{margin:0}
+.card a.num{color:var(--ink);font-weight:600;text-decoration:none;font-variant-numeric:tabular-nums}
+.flag{background:var(--flag);color:var(--flag-ink);border-radius:4px;padding:0 5px;font-size:12px;font-weight:600;white-space:nowrap}
+footer{background:var(--navy-deep);color:#b9c2de;font-size:13px;padding-block:26px}
+footer b{color:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+.bar a{display:grid;place-items:center;font-weight:600;font-size:14px;padding:11px 6px;border-radius:10px;text-decoration:none;background:var(--navy);color:#fff}
+.bar a.r{background:var(--red)}
+.bar a.w{background:#128c4a}
+@media (min-width:900px){.bar{display:none}body{padding-bottom:0}}
+</style>
+
+<div class="draft g"><div class="in"><b>Draft for Car Lines.</b> Items marked <span class="flag">⚑ confirm</span> still need the owner's OK. Remove this bar before going live.</div></div>
+
+<header class="hero g">
+  <div class="in">
+    <span class="badge">Since 1985</span>
+    <h1>CAR LINES</h1>
+    <p>Deals in all kinds of automobiles, on New M.A. Jinnah Road, Karachi.</p>
+    <div class="btns">
+      <a class="btn red" href="tel:+923222416460">Call now</a>
+      <a class="btn line" href="https://wa.me/923222416460">WhatsApp</a>
+      <a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Car+Lines+V3J2%2BPC7+Karachi">Get directions</a>
+    </div>
+  </div>
+</header>
+
+<div class="strip g"><div class="in">
+  <div class="i"><b>Since 1985</b><span>Over 40 years in the car business</span></div>
+  <div class="i"><b>4.3 ★ on Google</b><span>46 reviews (checked 30 Nov 2026)</span></div>
+  <div class="i"><b>Open until 8 pm</b><span>Opening time and days <span class="flag">⚑ confirm</span></span></div>
+</div></div>
+
+<section class="g"><div class="in">
+  <h2>Come and see the cars</h2>
+  <p class="lede">Car Lines has been buying and selling vehicles on New M.A. Jinnah Road since 1985. Walk in, look at the cars and talk to us directly. <span class="flag">⚑ confirm wording and what you deal in: new, used, imports, financing</span></p>
+  <div class="mosaic">
+    <figure class="m1"><img src="images/showroom.jpg" alt="Cars parked inside the Car Lines showroom under the large Car Lines signboard" loading="lazy"><figcaption>Inside the showroom</figcaption></figure>
+    <figure class="m2"><img src="images/door.jpg" alt="Car Lines front door with the CL logo and the line Deals in all kinds of automobiles" loading="lazy"><figcaption>Our front door</figcaption></figure>
+    <figure class="m3"><img src="images/street.jpg" alt="Car Lines signboard above the entrance with cars parked outside" loading="lazy"><figcaption>Find the blue sign</figcaption></figure>
+  </div>
+  <p class="lede" style="margin-top:14px"><span class="flag">⚑ These are first-visit phone photos. A daylight shoot with the cars lined up will replace them.</span></p>
+</div></section>
+
+<section class="rev g"><div class="in">
+  <h2>What customers say</h2>
+  <div class="score"><span class="big">4.3</span><span class="stars" aria-label="4.3 out of 5 stars">★★★★☆</span><small>from 46 Google reviews</small></div>
+  <div class="btns">
+    <a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Car+Lines+V3J2%2BPC7+Karachi">Read our reviews on Google</a>
+  </div>
+</div></section>
+
+<section class="visit g"><div class="in">
+  <h2>Visit Car Lines</h2>
+  <p class="lede">Easy to find on New M.A. Jinnah Road. Look for the blue Car Lines sign.</p>
+  <div class="grid">
+    <div class="card"><h3>Address</h3><p>New M.A. Jinnah Road, Fatima Jinnah Colony, Jamshed Quarters, Karachi 74200</p>
+      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Car+Lines+V3J2%2BPC7+Karachi">Open in Google Maps</a></div>
+    <div class="card"><h3>Call or message</h3>
+      <p><a class="num" href="tel:+923222416460">0322 2416460</a> <span class="flag">⚑ WhatsApp?</span></p>
+      <p><a class="num" href="tel:+922134919695">021-34919695</a><br><a class="num" href="tel:+922134129695">021-34129695</a></p>
+      <a class="btn navy" href="https://wa.me/923222416460">Message on WhatsApp</a></div>
+    <div class="card"><h3>Hours</h3><p>Open until 8 pm.</p><p><span class="flag">⚑ confirm opening time and days</span></p></div>
+  </div>
+</div></section>
+
+<footer class="g"><div class="in"><b>Car Lines</b> · Deals in all kinds of automobiles · Since 1985<br>New M.A. Jinnah Road, Karachi · Website by PostRang</div></footer>
+
+<nav class="bar" aria-label="Quick contact">
+  <a class="r" href="tel:+923222416460">Call</a>
+  <a class="w" href="https://wa.me/923222416460">WhatsApp</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Car+Lines+V3J2%2BPC7+Karachi">Directions</a>
+</nav>

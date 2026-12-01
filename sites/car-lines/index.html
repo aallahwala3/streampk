@@ -83,6 +83,18 @@ footer b{color:#fff}
 .bar a.r{background:var(--red)}
 .bar a.w{background:#128c4a}
 @media (min-width:900px){.bar{display:none}body{padding-bottom:0}}
+.cars{background:var(--wash)}
+.cars .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:16px}
+.car{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.car .ph{position:relative;aspect-ratio:4/3;background:var(--line)}
+.car .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.car .tag{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-weight:600;font-size:12px;letter-spacing:.08em;padding:4px 10px;border-radius:99px}
+.car .tx{padding:14px;display:grid;gap:6px;align-content:start}
+.car h3{font-family:var(--font-head);font-size:18px;margin:0;color:var(--navy)}
+.car .meta{color:var(--muted);font-size:14px;margin:0}
+.car .price{font-family:var(--font-head);font-weight:700;font-size:20px;margin:2px 0 6px}
+.car.sold{opacity:.6}
+.updated{color:var(--muted);font-size:13px;margin:0}
 </style>
 </head>
 <body>
@@ -96,7 +108,8 @@ footer b{color:#fff}
       <p data-t="tagline"></p>
       <div class="btns">
         <a class="btn red" data-href="tel">Call now</a>
-        <a class="btn navy" data-href="wa">WhatsApp</a>
+        <a class="btn navy" data-href="ask">Ask about a car</a>
+        <a class="btn ghost" data-href="stock" hidden>See cars in stock</a>
         <a class="btn ghost" data-href="maps">Get directions</a>
       </div>
     </div>
@@ -113,6 +126,12 @@ footer b{color:#fff}
   <div class="i"><b data-t="ratingHead"></b><span data-t="ratingSub"></span></div>
   <div class="i"><b data-t="openHead"></b><span data-t="openSub"></span></div>
 </div></div>
+
+<section class="cars g" id="stock" hidden><div class="in">
+  <h2>Cars available now</h2>
+  <p class="updated" id="updated"></p>
+  <div class="grid" id="carGrid"></div>
+</div></section>
 
 <section class="about g"><div class="in">
   <div>
@@ -139,7 +158,7 @@ footer b{color:#fff}
       <a class="btn ghost" data-href="maps">Open in Google Maps</a></div>
     <div class="card"><h3>Call or message</h3>
       <p><a class="num" data-href="tel" data-t="phone"></a><br>Call or WhatsApp</p>
-      <a class="btn navy" data-href="wa">Message on WhatsApp</a></div>
+      <a class="btn navy" data-href="ask">Ask a question on WhatsApp</a></div>
     <div class="card"><h3>Hours</h3><div id="hours"></div></div>
   </div>
 </div></section>
@@ -148,11 +167,12 @@ footer b{color:#fff}
 
 <nav class="bar" aria-label="Quick contact">
   <a class="r" data-href="tel">Call</a>
-  <a class="w" data-href="wa">WhatsApp</a>
+  <a class="w" data-href="ask">Ask us</a>
   <a data-href="maps">Directions</a>
 </nav>
 
 <script type="application/ld+json" id="ld"></script>
+<script src="cars.js"></script>
 <script>
 /* ====================================================================
    CLIENT CONFIG: the ONLY block you edit for a new client (plus the
@@ -231,7 +251,8 @@ const SITE = {
     if (!v) { var box = e.closest(".i"); if (box) box.hidden = true; }
   });
 
-  var H = { tel: tel, wa: wa, maps: S.mapsUrl, reviews: S.reviewsUrl || S.mapsUrl, writeReview: S.writeReviewUrl };
+  var askMsg = "Hello " + S.name + ", I have a question about your cars.";
+  var H = { tel: tel, wa: wa, ask: wa + "?text=" + encodeURIComponent(askMsg), stock: (typeof CARS !== "undefined" && CARS.length) ? "#stock" : "", maps: S.mapsUrl, reviews: S.reviewsUrl || S.mapsUrl, writeReview: S.writeReviewUrl };
   $("[data-href]").forEach(function(a){
     var u = H[a.getAttribute("data-href")];
     if (u) { a.href = u; a.hidden = false; if (/^https?:/.test(u)) { a.target = "_blank"; a.rel = "noopener"; } } else a.hidden = true;
@@ -245,6 +266,32 @@ const SITE = {
     (S.closedLine ? "<p>" + S.closedLine + "</p>" : "");
 
   if (S.draft) { var d = document.createElement("div"); d.className = "draft g"; d.innerHTML = '<div class="in"><b>Draft for ' + S.name + '.</b> Remove this bar before going live.</div>'; document.body.insertBefore(d, document.body.firstChild); }
+
+  // Cars in stock (from cars.js). Hidden when the list is empty.
+  if (typeof CARS !== "undefined" && CARS.length) {
+    var grid = document.getElementById("carGrid"), fmt = function(n){ return n.toLocaleString("en-PK"); };
+    CARS.forEach(function(c){
+      var title = [c.year, c.make, c.model].filter(Boolean).join(" "), sold = c.status === "sold";
+      var meta = [c.km !== "" && c.km != null ? fmt(c.km) + " km" : "", c.transmission, c.fuel].filter(Boolean).join(" · ");
+      var el = document.createElement("article"); el.className = "car" + (sold ? " sold" : "");
+      var ph = document.createElement("div"); ph.className = "ph";
+      if (c.photo) { var im = document.createElement("img"); im.src = c.photo; im.alt = title; im.loading = "lazy"; ph.appendChild(im); }
+      if (sold) { var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "SOLD"; ph.appendChild(tg); }
+      var tx = document.createElement("div"); tx.className = "tx";
+      var h = document.createElement("h3"); h.textContent = title; tx.appendChild(h);
+      if (meta) { var m = document.createElement("p"); m.className = "meta"; m.textContent = meta; tx.appendChild(m); }
+      if (c.note) { var n = document.createElement("p"); n.className = "meta"; n.textContent = c.note; tx.appendChild(n); }
+      var pr = document.createElement("p"); pr.className = "price"; pr.textContent = c.price ? "Rs " + fmt(c.price) : "Ask for price"; tx.appendChild(pr);
+      if (!sold) {
+        var a = document.createElement("a"); a.className = "btn navy"; a.target = "_blank"; a.rel = "noopener";
+        a.href = wa + "?text=" + encodeURIComponent("Hello " + S.name + ", I saw the " + title + " on your website. Is it still available?");
+        a.textContent = "Ask about this car"; tx.appendChild(a);
+      }
+      el.appendChild(ph); el.appendChild(tx); grid.appendChild(el);
+    });
+    if (typeof STOCK_UPDATED !== "undefined" && STOCK_UPDATED) document.getElementById("updated").textContent = "Stock list updated " + STOCK_UPDATED + ". Prices and availability can change, please ask.";
+    document.getElementById("stock").hidden = false;
+  }
 
   // Structured data for Google (only confirmed facts; no self-published rating, Google does not allow it for local businesses)
   function abs(p){ return S.siteUrl ? new URL(p, S.siteUrl).href : p; }

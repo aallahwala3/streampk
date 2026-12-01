@@ -18,6 +18,13 @@ Goal: a new client site in about 2 hours. Plain HTML, no build step. Use `car-li
 5. Replace `images/favicon-48.png`, `apple-touch-icon.png`, and `og-share.jpg` (1200x630, logo plus a good photo).
 6. Leave anything unconfirmed as `""`. It is hidden, never guessed.
 
+## 2b. Stock list (dealers)
+- All cars live in `cars.js`. One block per car. The file explains the fields at the top.
+- Empty list = the "Cars available now" section is hidden. Never put placeholder cars live.
+- Each car gets an "Ask about this car" WhatsApp button with the car name already typed in.
+- Weekly routine (5 minutes): the dealer WhatsApps new cars as photos plus one line (make, model, year, km, price). We save the photo in `images/cars/`, add the block, update `STOCK_UPDATED`, push. Sold cars: set `status: "sold"` or delete.
+- Later, only if a client wants to post cars themselves: move the list to a Google Sheet. Not built, not needed yet.
+
 ## 3. Preview
 - Double-click `index.html`, or run `python3 -m http.server` in the folder and open `localhost:8000`.
 - Check on a real phone. Check the Call and WhatsApp buttons.

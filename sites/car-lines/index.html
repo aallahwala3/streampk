@@ -1,5 +1,24 @@
-<title>Car Lines</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<!-- ===== STATIC HEAD: WhatsApp and Google read these WITHOUT running JavaScript, so edit them by hand for each client (see TEMPLATE-GUIDE.md) ===== -->
+<title>Car Lines | New and used cars, New M.A. Jinnah Road, Karachi</title>
+<meta name="description" content="Car Lines, car dealer in Karachi since 1985. New and used cars on New M.A. Jinnah Road. Call or WhatsApp 0322 2416460.">
+<link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Car Lines | Car dealer in Karachi since 1985">
+<meta property="og:description" content="New and used cars on New M.A. Jinnah Road. Call or WhatsApp 0322 2416460.">
+<meta property="og:image" content="images/og-share.jpg"><!-- TODO at launch: make this a full address, e.g. https://yourdomain.com/images/og-share.jpg -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b2258">
+<!-- ===== END STATIC HEAD ===== -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 /* Layout: light hero built around the real CL logo (navy C, red L), a wide street photo, facts strip, showroom + text, navy reviews band, visit cards. Single light look on purpose (a client's brand site). */
@@ -11,6 +30,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;
   padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .g{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
@@ -33,7 +53,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-bo
 .btn.line{border-color:#fff;color:#fff}
 .btn:focus-visible,.bar a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .banner{margin:0;position:relative;background:var(--wash)}
-.banner img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover}
+.banner img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;object-position:50% 0}
 .banner figcaption{position:absolute;left:0;right:0;bottom:0;color:#fff;font-size:13px;padding:30px max(18px,env(safe-area-inset-left,0px)) 10px;background:linear-gradient(transparent,rgba(10,16,40,.7))}
 .strip{background:var(--navy);color:#fff}
 .strip .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
@@ -63,68 +83,226 @@ footer b{color:#fff}
 .bar a.r{background:var(--red)}
 .bar a.w{background:#128c4a}
 @media (min-width:900px){.bar{display:none}body{padding-bottom:0}}
+.cars{background:var(--wash)}
+.cars .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:16px}
+.car{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.car .ph{position:relative;aspect-ratio:4/3;background:var(--line)}
+.car .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.car .tag{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-weight:600;font-size:12px;letter-spacing:.08em;padding:4px 10px;border-radius:99px}
+.car .tx{padding:14px;display:grid;gap:6px;align-content:start}
+.car h3{font-family:var(--font-head);font-size:18px;margin:0;color:var(--navy)}
+.car .meta{color:var(--muted);font-size:14px;margin:0}
+.car .price{font-family:var(--font-head);font-weight:700;font-size:20px;margin:2px 0 6px}
+.car.sold{opacity:.6}
+.updated{color:var(--muted);font-size:13px;margin:0}
 </style>
-
-<div class="draft g"><div class="in"><b>Draft for Car Lines.</b> Items marked <span class="flag">⚑ confirm</span> still need the owner's OK. Remove this bar before going live.</div></div>
+</head>
+<body>
 
 <header class="hero g">
   <div class="in">
-    <img class="logo" src="images/logo.png" alt="Car Lines logo: a navy C with a red L inside it" width="168" height="193">
+    <img class="logo" data-img="logo" width="168" height="193" alt="">
     <div>
-      <span class="badge">Since 1985</span>
-      <h1>CAR LINES</h1>
-      <p>New and used cars on New M.A. Jinnah Road, Karachi.</p>
+      <span class="badge" data-t="sinceBadge"></span>
+      <h1 data-t="nameUpper"></h1>
+      <p data-t="tagline"></p>
       <div class="btns">
-        <a class="btn red" href="tel:+923222416460">Call now</a>
-        <a class="btn navy" href="https://wa.me/923222416460">WhatsApp</a>
-        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Car+Lines+V3J2%2BPC7+Karachi">Get directions</a>
+        <a class="btn red" data-href="tel">Call now</a>
+        <a class="btn navy" data-href="ask">Ask about a car</a>
+        <a class="btn ghost" data-href="stock" hidden>See cars in stock</a>
+        <a class="btn ghost" data-href="maps">Get directions</a>
       </div>
     </div>
   </div>
 </header>
 
 <figure class="banner">
-  <img src="images/street.jpg" alt="The Car Lines signboard above the entrance, with cars parked outside and palm trees behind">
-  <figcaption>Look for the blue Car Lines sign</figcaption>
+  <img data-img="hero" alt="">
+  <figcaption data-t="heroCaption"></figcaption>
 </figure>
 
 <div class="strip g"><div class="in">
-  <div class="i"><b>Since 1985</b><span>Over 40 years in the car business</span></div>
-  <div class="i"><b>4.3 ★ on Google</b><span>46 reviews (checked 30 Nov 2026)</span></div>
-  <div class="i"><b>Open until 8 pm</b><span>Opening time and days <span class="flag">⚑ confirm</span></span></div>
+  <div class="i"><b data-t="sinceBadge"></b><span data-t="yearsLine"></span></div>
+  <div class="i"><b data-t="ratingHead"></b><span data-t="ratingSub"></span></div>
+  <div class="i"><b data-t="openHead"></b><span data-t="openSub"></span></div>
 </div></div>
+
+<section class="cars g" id="stock" hidden><div class="in">
+  <h2>Cars available now</h2>
+  <p class="updated" id="updated"></p>
+  <div class="grid" id="carGrid"></div>
+</div></section>
 
 <section class="about g"><div class="in">
   <div>
     <h2>Come and see the cars</h2>
-    <p class="lede">Car Lines has been selling new and used cars on New M.A. Jinnah Road since 1985. Walk in, look at the cars and talk to us directly.</p>
+    <p class="lede" data-t="about"></p>
   </div>
-  <img src="images/showroom.jpg" alt="Cars parked inside the Car Lines showroom under the large Car Lines signboard" loading="lazy">
+  <img data-img="about" alt="" loading="lazy">
 </div></section>
 
 <section class="rev g"><div class="in">
   <h2>What customers say</h2>
-  <div class="score"><span class="big">4.3</span><span class="stars" role="img" aria-label="4.3 out of 5 stars">★★★★☆</span><small>from 46 Google reviews</small></div>
-  <div class="btns"><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Car+Lines+V3J2%2BPC7+Karachi">Read our reviews on Google</a></div>
-</div></section>
-
-<section class="visit g"><div class="in">
-  <h2>Visit Car Lines</h2>
-  <p class="lede">Easy to find on New M.A. Jinnah Road. Look for the blue Car Lines sign.</p>
-  <div class="grid">
-    <div class="card"><h3>Address</h3><p>New M.A. Jinnah Road, Fatima Jinnah Colony, Jamshed Quarters, Karachi 74200</p>
-      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Car+Lines+V3J2%2BPC7+Karachi">Open in Google Maps</a></div>
-    <div class="card"><h3>Call or message</h3>
-      <p><a class="num" href="tel:+923222416460">0322 2416460</a><br>Call or WhatsApp</p>
-      <a class="btn navy" href="https://wa.me/923222416460">Message on WhatsApp</a></div>
-    <div class="card"><h3>Hours</h3><p>Open until 8 pm.</p><p><span class="flag">⚑ confirm opening time and days</span></p></div>
+  <div class="score"><span class="big" data-t="ratingValue"></span><span class="stars" role="img" data-aria="stars">★★★★☆</span><small data-t="ratingCountLine"></small></div>
+  <div class="btns">
+    <a class="btn line" data-href="reviews">Read our reviews on Google</a>
+    <a class="btn line" data-href="writeReview" hidden>Leave a review</a>
   </div>
 </div></section>
 
-<footer class="g"><div class="in"><b>Car Lines</b> · Deals in all kinds of automobiles · Since 1985<br>New M.A. Jinnah Road, Karachi · Website by PostRang</div></footer>
+<section class="visit g"><div class="in">
+  <h2 data-t="visitTitle"></h2>
+  <p class="lede" data-t="visitLede"></p>
+  <div class="grid">
+    <div class="card"><h3>Address</h3><p data-t="addressFull"></p>
+      <a class="btn ghost" data-href="maps">Open in Google Maps</a></div>
+    <div class="card"><h3>Call or message</h3>
+      <p><a class="num" data-href="tel" data-t="phone"></a><br>Call or WhatsApp</p>
+      <a class="btn navy" data-href="ask">Ask a question on WhatsApp</a></div>
+    <div class="card"><h3>Hours</h3><div id="hours"></div></div>
+  </div>
+</div></section>
+
+<footer class="g"><div class="in" data-t="footer"></div></footer>
 
 <nav class="bar" aria-label="Quick contact">
-  <a class="r" href="tel:+923222416460">Call</a>
-  <a class="w" href="https://wa.me/923222416460">WhatsApp</a>
-  <a href="https://www.google.com/maps/search/?api=1&query=Car+Lines+V3J2%2BPC7+Karachi">Directions</a>
+  <a class="r" data-href="tel">Call</a>
+  <a class="w" data-href="ask">Ask us</a>
+  <a data-href="maps">Directions</a>
 </nav>
+
+<script type="application/ld+json" id="ld"></script>
+<script src="cars.js"></script>
+<script>
+/* ====================================================================
+   CLIENT CONFIG: the ONLY block you edit for a new client (plus the
+   STATIC HEAD at the top of this file and the photos in /images).
+   Anything unconfirmed: leave it "" and it is hidden, never guessed.
+   ==================================================================== */
+const SITE = {
+  name: "Car Lines",
+  since: 1985,                       // "" to hide
+  type: "AutoDealer",                // schema.org type: AutoDealer, Restaurant, Store, ...
+  tagline: "New and used cars on New M.A. Jinnah Road, Karachi.",
+  about: "Car Lines has been selling new and used cars on New M.A. Jinnah Road since 1985. Walk in, look at the cars and talk to us directly.",
+  slogan: "Deals in all kinds of automobiles",
+
+  phone: "0322 2416460",             // shown on the page (also used for WhatsApp)
+  phoneIntl: "923222416460",         // same number, country code, no + or spaces
+
+  address: "New M.A. Jinnah Road, Fatima Jinnah Colony, Jamshed Quarters, Karachi 74200",
+  street: "New M.A. Jinnah Rd, Fatima Jinnah Colony, Jamshed Quarters",
+  city: "Karachi", postcode: "74200", country: "PK",
+  plusCode: "V3J2+PC7",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Car+Lines+V3J2%2BPC7+Karachi",
+  siteUrl: "",                       // fill at launch, e.g. "https://carlines.pk/"
+  reviewsUrl: "",                    // "" = the Maps link above. Best: the Google review link of the client
+  writeReviewUrl: "",                // fill with the real "leave a review" link; the button appears automatically
+
+  rating: { value: 4.3, count: 46, checked: "30 Nov 2026" },  // real Google numbers; update with date or remove
+
+  // Hours. days use schema.org names. text is what visitors read.
+  hours: [
+    { label: "Mon to Thu, Sat", days: ["Monday","Tuesday","Wednesday","Thursday","Saturday"], text: "11:30 am to 8 pm", slots: [["11:30","20:00"]] },
+    { label: "Friday",          days: ["Friday"], text: "11:30 am to 12:30 pm, then 2 pm to 8 pm (closed for Juma)", slots: [["11:30","12:30"],["14:00","20:00"]] }
+  ],
+  closedLine: "Sunday: closed",
+  openHead: "Open 11:30 am to 8 pm",
+  openSub: "Monday to Saturday",
+
+  images: {
+    logo:  { src: "images/logo.png",     alt: "Car Lines logo: a navy C with a red L inside it" },
+    hero:  { src: "images/street.jpg",   alt: "The Car Lines signboard above the entrance, with cars parked outside and palm trees behind" },
+    about: { src: "images/showroom.jpg", alt: "Cars parked inside the Car Lines showroom under the large Car Lines signboard" }
+  },
+  heroCaption: "Look for the blue Car Lines sign",
+
+  colors: { main: "#1b2258", dark: "#121743", accent: "#de302c" },   // main = navy, accent = red
+  draft: false                       // true shows the yellow "draft" bar (while the owner is still checking)
+};
+/* ===================== END CLIENT CONFIG ===================== */
+
+(function(){
+  var S = SITE, $ = function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
+  var root = document.documentElement.style;
+  root.setProperty("--navy", S.colors.main); root.setProperty("--navy-deep", S.colors.dark); root.setProperty("--red", S.colors.accent);
+
+  var years = S.since ? new Date().getFullYear() - S.since : 0;
+  var tel = "tel:+" + S.phoneIntl, wa = "https://wa.me/" + S.phoneIntl;
+  var R = S.rating || {};
+  var T = {
+    sinceBadge: S.since ? "Since " + S.since : "",
+    nameUpper: S.name.toUpperCase(),
+    tagline: S.tagline, heroCaption: S.heroCaption, about: S.about,
+    yearsLine: years >= 10 ? "Over " + Math.floor(years/10)*10 + " years in business" : "",
+    ratingHead: R.value ? R.value + " ★ on Google" : "",
+    ratingSub: R.value ? R.count + " reviews (checked " + R.checked + ")" : "",
+    ratingValue: R.value || "",
+    ratingCountLine: R.value ? "from " + R.count + " Google reviews (checked " + R.checked + ")" : "",
+    openHead: S.openHead, openSub: S.openSub,
+    visitTitle: "Visit " + S.name,
+    visitLede: "Easy to find on " + S.street.split(",")[0].replace(" Rd"," Road") + ". Look for the " + S.name + " sign.",
+    addressFull: S.address, phone: S.phone,
+    footer: "<b>" + S.name + "</b>" + (S.slogan ? " · " + S.slogan : "") + (S.since ? " · Since " + S.since : "") + "<br>" + S.city + " · Website by PostRang"
+  };
+  $("[data-t]").forEach(function(e){
+    var k = e.getAttribute("data-t"), v = T[k] != null ? T[k] : "";
+    if (k === "footer") e.innerHTML = v; else e.textContent = v;
+    if (!v) { var box = e.closest(".i"); if (box) box.hidden = true; }
+  });
+
+  var askMsg = "Hello " + S.name + ", I have a question about your cars.";
+  var H = { tel: tel, wa: wa, ask: wa + "?text=" + encodeURIComponent(askMsg), stock: (typeof CARS !== "undefined" && CARS.length) ? "#stock" : "", maps: S.mapsUrl, reviews: S.reviewsUrl || S.mapsUrl, writeReview: S.writeReviewUrl };
+  $("[data-href]").forEach(function(a){
+    var u = H[a.getAttribute("data-href")];
+    if (u) { a.href = u; a.hidden = false; if (/^https?:/.test(u)) { a.target = "_blank"; a.rel = "noopener"; } } else a.hidden = true;
+  });
+  $("[data-img]").forEach(function(i){ var m = S.images[i.getAttribute("data-img")]; if (m) { i.src = m.src; i.alt = m.alt; } });
+  $("[data-aria]").forEach(function(e){ e.setAttribute("aria-label", R.value + " out of 5 stars"); });
+  if (!R.value) $(".rev").forEach(function(e){ e.hidden = true; });
+
+  document.getElementById("hours").innerHTML =
+    S.hours.map(function(h){ return "<p><b>" + h.label + ":</b> " + h.text + "</p>"; }).join("") +
+    (S.closedLine ? "<p>" + S.closedLine + "</p>" : "");
+
+  if (S.draft) { var d = document.createElement("div"); d.className = "draft g"; d.innerHTML = '<div class="in"><b>Draft for ' + S.name + '.</b> Remove this bar before going live.</div>'; document.body.insertBefore(d, document.body.firstChild); }
+
+  // Cars in stock (from cars.js). Hidden when the list is empty.
+  if (typeof CARS !== "undefined" && CARS.length) {
+    var grid = document.getElementById("carGrid"), fmt = function(n){ return n.toLocaleString("en-PK"); };
+    CARS.forEach(function(c){
+      var title = [c.year, c.make, c.model].filter(Boolean).join(" "), sold = c.status === "sold";
+      var meta = [c.km !== "" && c.km != null ? fmt(c.km) + " km" : "", c.transmission, c.fuel].filter(Boolean).join(" · ");
+      var el = document.createElement("article"); el.className = "car" + (sold ? " sold" : "");
+      var ph = document.createElement("div"); ph.className = "ph";
+      if (c.photo) { var im = document.createElement("img"); im.src = c.photo; im.alt = title; im.loading = "lazy"; ph.appendChild(im); }
+      if (sold) { var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "SOLD"; ph.appendChild(tg); }
+      var tx = document.createElement("div"); tx.className = "tx";
+      var h = document.createElement("h3"); h.textContent = title; tx.appendChild(h);
+      if (meta) { var m = document.createElement("p"); m.className = "meta"; m.textContent = meta; tx.appendChild(m); }
+      if (c.note) { var n = document.createElement("p"); n.className = "meta"; n.textContent = c.note; tx.appendChild(n); }
+      var pr = document.createElement("p"); pr.className = "price"; pr.textContent = c.price ? "Rs " + fmt(c.price) : "Ask for price"; tx.appendChild(pr);
+      if (!sold) {
+        var a = document.createElement("a"); a.className = "btn navy"; a.target = "_blank"; a.rel = "noopener";
+        a.href = wa + "?text=" + encodeURIComponent("Hello " + S.name + ", I saw the " + title + " on your website. Is it still available?");
+        a.textContent = "Ask about this car"; tx.appendChild(a);
+      }
+      el.appendChild(ph); el.appendChild(tx); grid.appendChild(el);
+    });
+    if (typeof STOCK_UPDATED !== "undefined" && STOCK_UPDATED) document.getElementById("updated").textContent = "Stock list updated " + STOCK_UPDATED + ". Prices and availability can change, please ask.";
+    document.getElementById("stock").hidden = false;
+  }
+
+  // Structured data for Google (only confirmed facts; no self-published rating, Google does not allow it for local businesses)
+  function abs(p){ return S.siteUrl ? new URL(p, S.siteUrl).href : p; }
+  var ld = { "@context": "https://schema.org", "@type": S.type, name: S.name, telephone: "+" + S.phoneIntl,
+    address: { "@type": "PostalAddress", streetAddress: S.street, addressLocality: S.city, postalCode: S.postcode, addressCountry: S.country },
+    hasMap: S.mapsUrl, image: abs(S.images.hero.src), logo: abs(S.images.logo.src), slogan: S.slogan || undefined,
+    url: S.siteUrl || undefined, foundingDate: S.since ? String(S.since) : undefined,
+    openingHoursSpecification: [] };
+  S.hours.forEach(function(h){ h.slots.forEach(function(s){ ld.openingHoursSpecification.push({ "@type": "OpeningHoursSpecification", dayOfWeek: h.days, opens: s[0], closes: s[1] }); }); });
+  document.getElementById("ld").textContent = JSON.stringify(ld);
+})();
+</script>
+</body>
+</html>
